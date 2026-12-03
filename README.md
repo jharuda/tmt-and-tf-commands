@@ -46,7 +46,12 @@ tmt run -vvv --all plans --name <test_plan_name> provision --how connect --guest
 
 ```
 tmt run provision -h virtual --image ~/Downloads/rhel-guest-image-10.2.x86_64.qcow2 login
+
+# For fetching machine directly and destroying it after use
+
+tmt run provision -h virtual --image centos-stream:10 login finish
 ```
+
 
 You can ssh to that machine when you go to tmt path (e.g. `/var/tmp/tmt/run-029`) and then list the
 folder `/var/tmp/tmt/run-029/ssh-sockets/` and you will see the file `127.0.0.1-10033-root.socket`. The SSH private key
